@@ -12,11 +12,22 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    private static final String SECRET = "clave_super_secreta_para_sistema_venta_mass_2026_segura";
+    private final Key signingKey;
+
+    public JwtService(@org.springframework.beans.factory.annotation.Value("${JWT_SECRET}") String secret) {
+        if (secret == null || secret.trim().isEmpty()) {
+            throw new IllegalArgumentException("Configura JWT_SECRET");
+        }
+        byte[] bytes = secret.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        if (bytes.length < 32) {
+            throw new IllegalArgumentException("JWT_SECRET requiere al menos 32 bytes");
+        }
+        this.signingKey = Keys.hmacShaKeyFor(bytes);
+    }
     private static final long EXPIRATION = 1000 * 60 * 60 * 8;
 
     private Key getKey() {
-        return Keys.hmacShaKeyFor(SECRET.getBytes());
+        return signingKey;
     }
 
     public String generarToken(Empleado empleado) {

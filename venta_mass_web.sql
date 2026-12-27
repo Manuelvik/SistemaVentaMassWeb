@@ -40,9 +40,7 @@ CREATE TABLE `clientes` (
 -- Volcado de datos para la tabla `clientes`
 --
 
-INSERT INTO `clientes` (`id`, `activo`, `direccion`, `dni`, `nombre`, `telefono`) VALUES
-(1, b'0', 'Lima', '76543210', 'Cliente General', '999888777'),
-(2, b'1', 'Av.LOS CISNES', '78562235', 'Victor', '985632255');
+-- Sin datos de usuarios ni transacciones.
 
 -- --------------------------------------------------------
 
@@ -63,9 +61,7 @@ CREATE TABLE `detalle_ventas` (
 -- Volcado de datos para la tabla `detalle_ventas`
 --
 
-INSERT INTO `detalle_ventas` (`id`, `cantidad`, `precio_unitario`, `subtotal`, `producto_id`, `venta_id`) VALUES
-(1, 2, 3.50, 7.00, 1, 1),
-(2, 20, 20.00, 400.00, 2, 2);
+-- Sin datos de usuarios ni transacciones.
 
 -- --------------------------------------------------------
 
@@ -86,8 +82,7 @@ CREATE TABLE `empleados` (
 -- Volcado de datos para la tabla `empleados`
 --
 
-INSERT INTO `empleados` (`id`, `activo`, `nombre`, `password`, `rol`, `usuario`) VALUES
-(1, b'1', 'Administrador', '$2a$10$Pb2LhFVyxcD6dSNFooZdmuIVX9OengxJv7J70DJEDZQT8r4uD4BTm', 'ADMIN', 'admin');
+-- Sin datos de usuarios ni transacciones.
 
 -- --------------------------------------------------------
 
@@ -111,9 +106,7 @@ CREATE TABLE `productos` (
 -- Volcado de datos para la tabla `productos`
 --
 
-INSERT INTO `productos` (`id`, `activo`, `categoria`, `codigo`, `descripcion`, `nombre`, `precio`, `stock`, `proveedor_id`) VALUES
-(1, b'1', 'Bebidas', 'P001', 'Bebida gaseosa personal', 'Gaseosa Inca Kola 500ml', 3.50, 48, 1),
-(2, b'1', 'Galletas', 'P002', 'Galleta soda de harina blanca', 'Galleta Soda', 20.00, 80, 2);
+-- Sin datos de usuarios ni transacciones.
 
 -- --------------------------------------------------------
 
@@ -134,9 +127,7 @@ CREATE TABLE `proveedores` (
 -- Volcado de datos para la tabla `proveedores`
 --
 
-INSERT INTO `proveedores` (`id`, `activo`, `direccion`, `nombre`, `ruc`, `telefono`) VALUES
-(1, b'1', 'Lima', 'Distribuidora Mass SAC', '20123456789', '987654321'),
-(2, b'1', ' Av. Carlos Villaran Nro. 1050', 'PANADERIA SAN JORGE', '20100093830', '96525885355');
+-- Sin datos de usuarios ni transacciones.
 
 -- --------------------------------------------------------
 
@@ -157,9 +148,7 @@ CREATE TABLE `ventas` (
 -- Volcado de datos para la tabla `ventas`
 --
 
-INSERT INTO `ventas` (`id`, `estado`, `fecha`, `total`, `cliente_id`, `empleado_id`) VALUES
-(1, 'REGISTRADA', '2026-07-01 01:08:56.000000', 7.00, 1, 1),
-(2, 'REGISTRADA', '2026-07-01 02:17:55.000000', 400.00, 2, 1);
+-- Sin datos de usuarios ni transacciones.
 
 --
 -- Índices para tablas volcadas
@@ -215,37 +204,37 @@ ALTER TABLE `ventas`
 -- AUTO_INCREMENT de la tabla `clientes`
 --
 ALTER TABLE `clientes`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT,;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_ventas`
 --
 ALTER TABLE `detalle_ventas`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT,;
 
 --
 -- AUTO_INCREMENT de la tabla `empleados`
 --
 ALTER TABLE `empleados`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT,;
 
 --
 -- AUTO_INCREMENT de la tabla `productos`
 --
 ALTER TABLE `productos`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT,;
 
 --
 -- AUTO_INCREMENT de la tabla `proveedores`
 --
 ALTER TABLE `proveedores`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT,;
 
 --
 -- AUTO_INCREMENT de la tabla `ventas`
 --
 ALTER TABLE `ventas`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT,;
 
 --
 -- Restricciones para tablas volcadas

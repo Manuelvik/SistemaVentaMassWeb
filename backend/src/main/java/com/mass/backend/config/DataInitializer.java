@@ -16,11 +16,15 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        String initialPassword = System.getenv("INITIAL_ADMIN_PASSWORD");
+        if (initialPassword == null || initialPassword.trim().isEmpty()) {
+            return;
+        }
         if (empleadoRepository.findByUsuario("admin").isEmpty()) {
             Empleado empleado = Empleado.builder()
                     .nombre("Administrador")
                     .usuario("admin")
-                    .password(passwordEncoder.encode("123456"))
+                    .password(passwordEncoder.encode(initialPassword))
                     .rol("ADMIN")
                     .activo(true)
                     .build();
